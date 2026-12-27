@@ -51,7 +51,7 @@ test "sidebar selection and hover highlights stay 2 pt apart with no dead zone b
     st.tab = .General
     let general = sidebar_row_rect(0)
     let appearance = sidebar_row_rect(1)
-    st.pointer = Pointer { hover_x: 60.0, hover_y: appearance.y + appearance.h * 0.5, pointer_inside: true, mouse_down: false }
+    st.pointer = Pointer { hover_x: 60.0, hover_y: appearance.y, pointer_inside: true, mouse_down: false }
     let fb = ui.engine.FrameBuffers.new()
     let tb: Vec<u8> = []
     build_companion_frame(mut fb, mut tb, st, snap, scope, "parakeet.gguf", 1_765_735_200_000)
