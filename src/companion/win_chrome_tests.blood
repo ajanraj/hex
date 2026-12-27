@@ -44,6 +44,23 @@ test "companion chrome clears Windows 36 pt unified titlebar and keeps macOS ins
     }
 }
 
+test "sidebar selection and hover highlights stay 2 pt apart with no dead zone between rows" {
+    let snap = SettingsSnap.of(ScopeStyle.HexPearl, HotkeyBinding.default())
+    let scope = DotScope.new(ScopeTuning.default())
+    let st = HistoryUiState.new()
+    st.tab = .General
+    let general = sidebar_row_rect(0)
+    let appearance = sidebar_row_rect(1)
+    st.pointer = Pointer { hover_x: 60.0, hover_y: appearance.y + appearance.h * 0.5, pointer_inside: true, mouse_down: false }
+    let fb = ui.engine.FrameBuffers.new()
+    let tb: Vec<u8> = []
+    build_companion_frame(mut fb, mut tb, st, snap, scope, "parakeet.gguf", 1_765_735_200_000)
+    assert wct_has_quad_rect(fb, general.x, DS_NAV_TOP + 1.0, general.w, 32.0)
+    assert wct_has_quad_rect(fb, appearance.x, DS_NAV_TOP + 35.0, appearance.w, 32.0)
+    assert sidebar_hit(60.0, appearance.y - 0.5) == .Some(WindowTab.General)
+    assert sidebar_hit(60.0, appearance.y) == .Some(WindowTab.AppIcon)
+}
+
 test "companion backdrop stays clear for live Windows Mica and opaque for ClearType content sheet" {
     let snap = SettingsSnap.of(ScopeStyle.HexPearl, HotkeyBinding.default())
     let scope = DotScope.new(ScopeTuning.default())

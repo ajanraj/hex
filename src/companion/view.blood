@@ -219,12 +219,13 @@ priv fn draw_sidebar(mut fb: ui.engine.FrameBuffers, mut tb: Vec<u8>, st: Histor
     for i in 0..WINDOW_TAB_COUNT {
         let tab = window_tab_at(i)
         let r = sidebar_row_rect(i)
+        let pill = ui.Rect.new(r.x, r.y + DS_NAV_ROW_GAP * 0.5, r.w, r.h - DS_NAV_ROW_GAP)
         let selected = tab == st.tab
         let hot = !(st.pointer.on(r) is .Idle)
         if selected {
-            fill_rect(mut fb, r, full, DS_R_NAV_PILL, pal.sidebar_sel)
+            fill_rect(mut fb, pill, full, DS_R_NAV_PILL, pal.sidebar_sel)
         } else if hot {
-            fill_rect(mut fb, r, full, DS_R_NAV_PILL, pal.row_hover)
+            fill_rect(mut fb, pill, full, DS_R_NAV_PILL, pal.row_hover)
         }
         let glyph = ui.Rect.new(r.x + DS_NAV_TILE_X, r.y + (r.h - DS_TILE) * 0.5, DS_TILE, DS_TILE)
         let ink = if selected || hot { pal.label_primary } else { pal.label_secondary }
